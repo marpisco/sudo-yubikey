@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 767px)" srcset=".github/banner-narrow.svg"><img src=".github/banner.svg" alt="sudo-yubikey banner" width="100%"></picture>
+
 # sudo-yubikey
 
 Touch a YubiKey instead of typing your password on Linux: `sudo`, the admin popup, the lock screen and the login screen. Your password keeps working as the fallback.

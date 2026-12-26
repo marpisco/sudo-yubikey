@@ -20,7 +20,7 @@ It needs a FIDO2/U2F key, systemd, and one user per computer.
 | `sudo` | Works |
 | Admin popup (polkit) | Works |
 | Lock screen (KDE) | Works |
-| Login screen (SDDM) | Set up, not tested yet |
+| Login screen (SDDM) | Works, but leaves KWallet locked ([see below](#good-to-know)) |
 
 **Other distributions:** the script also handles `apt`, `dnf` and `pacman`, the PAM layouts used by Debian, Fedora and Arch, and the GDM and LightDM login screens. None of that has been tried on a real system yet, so be careful and keep a root terminal open. Reports are welcome.
 
@@ -60,7 +60,11 @@ This removes the key from every screen and deletes its registration. If you can'
 ## Good to know
 
 - **A touch is enough.** Nobody is asked for the PIN after registration, so anyone holding both the computer and the key can get admin rights.
-- **Your keyring (KWallet or GNOME Keyring) stays locked** when you log in with only the key, because it is unlocked with your password. Expect a separate prompt for it.
+- **Your keyring (KWallet or GNOME Keyring) stays locked** when you log in with only the key, because it is unlocked with your password. Its prompt can open behind other windows, and apps such as Discord may sign you out while it is locked. To type your password at login and keep the key everywhere else, remove the key from the login screen (SDDM here):
+
+  ```bash
+  sudo sed -i '/pam_u2f.so/d' /etc/pam.d/sddm
+  ```
 - **If you don't touch the key,** the password prompt appears once the touch times out. With the key unplugged, it should appear straight away.
 - **Lost the key?** Your password still works. Run `undo` to remove the registration.
 - **To register a different key,** run `undo` first, then set it up again.
